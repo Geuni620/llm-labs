@@ -1,0 +1,24 @@
+{
+  "checkpoint": "checkpoints/tf_exp01/best.pt",
+  "checkpoint_sha256": "e1e303f1a4204bb56e2b4d9e5e69327119eb34b3816f4f19722f523d8a363430",
+  "checkpoint_step": 102316,
+  "split": "val",
+  "scope": "full_val",
+  "blocks_evaluated": 51501,
+  "total_split_blocks": 51501,
+  "manifest_sha256": "3fed80596d5b911d919f932608885893ece6df7a39a64d59b36e7b9e3a663b43",
+  "split_bin_sha256": "b890f6bdedc3a5a9619d716a93418f23075d2ba7438deb863685092f2084db0b",
+  "device": "cuda",
+  "dtype": "torch.bfloat16",
+  "elapsed_sec": 87.37,
+  "metrics": {
+    "ce_loss": 4.379322394029202,
+    "ppl": 79.78395300162389,
+    "bpb": 1.1173354562098976,
+    "raw_manifest_bpb": 1.1042413616217706,
+    "evaluated_valid_targets": 10564007,
+    "manifest_valid_targets": 10689275,
+    "manifest_utf8_bytes": 60443016,
+    "target_coverage": 0.9882809638633115
+  }
+}

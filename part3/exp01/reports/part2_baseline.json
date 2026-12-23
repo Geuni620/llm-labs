@@ -1,0 +1,31 @@
+{
+  "description": "Read-only baseline from Part 2 final 8-token Kiwi NPLM (4.074373 epochs) for Part 3 BPB comparison.",
+  "part2_eval_report": "part2/chapter4/korean-wiki/reports/nplm-final-evaluation-20261024.txt",
+  "model": {
+    "architecture": "Bengio NPLM (C engine)",
+    "vocab_size": 35328,
+    "context_size": 8,
+    "d_emb": 64,
+    "d_hidden": 128,
+    "params_approx": 6900000,
+    "tokenizer": "Kiwi morpheme + whitespace token"
+  },
+  "fixed_validation": {
+    "targets": 16384,
+    "loss": 2.830537607,
+    "ppl": 16.954573,
+    "blog_reference": "https://geuni.me/blog/2026/10/31/nplm-cpu-training"
+  },
+  "full_validation": {
+    "val_paragraphs": 16365,
+    "targets": 1286701,
+    "restoration_errors": 0,
+    "total_chars": 1626997,
+    "total_utf8_bytes": 3875417,
+    "bytes_per_target": 3.0119,
+    "loss": 2.8011553,
+    "ppl": 16.4637,
+    "bpb": 1.3417,
+    "caveat": "Part 2 full_validation contains only retained in-vocabulary sentences (~37% OOV paragraphs excluded). Part 3 val.bin evaluates 100% unfiltered paragraphs."
+  }
+}
