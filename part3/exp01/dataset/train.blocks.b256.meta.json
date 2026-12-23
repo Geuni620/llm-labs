@@ -1,0 +1,15 @@
+{
+  "num_tokens": 171980804,
+  "block_size": 256,
+  "bos_id": 2,
+  "num_paragraphs": 2460414,
+  "num_blocks": 818548,
+  "num_truncated_paragraphs": 28228,
+  "truncated_dropped_tokens": 2127233,
+  "num_valid_targets": 167393157,
+  "num_pad_tokens": 39722945,
+  "pad_ratio": 0.189565,
+  "packing_efficiency": 0.810435,
+  "bin_file": "train.bin",
+  "bin_size_bytes": 343961608
+}

@@ -1,0 +1,150 @@
+{
+  "tokenizer_file": "ko_wiki_bpe_32768.json",
+  "tokenizer_sha256": "7ae5cb6bf64bb6aceafdf083ea52b3c3d30502ad20232bec9606247cb99bf470",
+  "vocab_size": 32768,
+  "specials": {
+    "<pad>": 0,
+    "<unk>": 1,
+    "<bos>": 2,
+    "<eos>": 3
+  },
+  "train_shards": [
+    "part_00.txt",
+    "part_01.txt",
+    "part_02.txt",
+    "part_03.txt",
+    "part_04.txt",
+    "part_05.txt",
+    "part_06.txt",
+    "part_07.txt",
+    "part_08.txt",
+    "part_09.txt",
+    "part_10.txt",
+    "part_11.txt",
+    "part_12.txt",
+    "part_13.txt",
+    "part_14.txt",
+    "part_15.txt",
+    "part_16.txt",
+    "part_17.txt",
+    "part_18.txt",
+    "part_19.txt",
+    "part_20.txt",
+    "part_21.txt",
+    "part_22.txt",
+    "part_23.txt",
+    "part_24.txt",
+    "part_25.txt",
+    "part_26.txt",
+    "part_27.txt",
+    "part_28.txt",
+    "part_29.txt"
+  ],
+  "excluded_val_shards": [
+    "part_30.txt",
+    "part_31.txt"
+  ],
+  "train_bytes": 972251822,
+  "train_gb": 0.9723,
+  "train_seconds": 638.75,
+  "chars_per_token": 2.3634,
+  "roundtrip_ok": true,
+  "sample_count": 1002,
+  "examples": [
+    {
+      "text": "고야마못은 돗토리현 돗토리시 남서부에 위치한 기수호이다. 이름은 못이지만 커다란 석호다.",
+      "num_tokens": 22,
+      "tokens_preview": [
+        "고",
+        "야마",
+        "못",
+        "은",
+        " 돗토리",
+        "현",
+        " 돗토리",
+        "시",
+        " 남서부에",
+        " 위치한",
+        " 기",
+        "수호"
+      ],
+      "roundtrip_ok": true
+    },
+    {
+      "text": "나는 달콤한 배를 깎아 먹었다. 항구에는 커다란 배가 정박해 있었다.",
+      "num_tokens": 16,
+      "tokens_preview": [
+        "나는",
+        " 달콤",
+        "한",
+        " 배를",
+        " 깎아",
+        " 먹",
+        "었다",
+        ".",
+        " 항구",
+        "에는",
+        " 커다란",
+        " 배가"
+      ],
+      "roundtrip_ok": true
+    },
+    {
+      "text": "오스트레일리아 원주민 신화에서 바아이메 (바아야미 또는 바아야마 또는 비아메에)은 호주 동남부 호주인의 여러 언어 집단 (예를 들면 워나루아, 카밀라로이, 에오라, 다르킨중, 위라주리)의 드리밍에 나타나는 창조신이자",
+      "num_tokens": 65,
+      "tokens_preview": [
+        "오스트레일리아",
+        " 원주민",
+        " 신화에서",
+        " 바",
+        "아이",
+        "메",
+        " (",
+        "바",
+        "아야",
+        "미",
+        " 또는",
+        " 바"
+      ],
+      "roundtrip_ok": true
+    },
+    {
+      "text": "검은배쥐는 쥐과에 속하는 설치류의 일종이다. 중국과 인도, 미얀마, 네팔에서 발견된다.",
+      "num_tokens": 18,
+      "tokens_preview": [
+        "검은",
+        "배",
+        "쥐는",
+        " 쥐",
+        "과에",
+        " 속하는",
+        " 설치류의",
+        " 일종이다",
+        ".",
+        " 중국과",
+        " 인도",
+        ","
+      ],
+      "roundtrip_ok": true
+    },
+    {
+      "text": "《가메라 - 대괴수 공중 격전》은 일본에서 제작된 카네코 슈스케 감독의 1995년 SF 영화이다. 이하라 츠요시 등이 주연으로 출연하였고 츠키카와 츠토무 등이 제작에 참여하였다.",
+      "num_tokens": 41,
+      "tokens_preview": [
+        "《",
+        "가",
+        "메라",
+        " -",
+        " 대",
+        "괴",
+        "수",
+        " 공중",
+        " 격",
+        "전",
+        "》",
+        "은"
+      ],
+      "roundtrip_ok": true
+    }
+  ]
+}

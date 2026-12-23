@@ -1,0 +1,77 @@
+{
+  "status": "ALL_CHECKS_PASSED",
+  "checks_passed": 8,
+  "checks": [
+    {
+      "check": "1_tokenizer_hash_and_vocab",
+      "ok": true,
+      "vocab_size": 32768
+    },
+    {
+      "check": "2_shard_disjointness",
+      "ok": true,
+      "train_shards": 30,
+      "val_shards": 2
+    },
+    {
+      "check": "3_binary_hashes",
+      "ok": true
+    },
+    {
+      "check": "4_id_bounds_zero_unk_zero_raw_pad",
+      "ok": true
+    },
+    {
+      "check": "5_paragraph_bos_eos_framing",
+      "ok": true
+    },
+    {
+      "check": "6_first_fit_block_cache_consistency",
+      "ok": true
+    },
+    {
+      "check": "7_causal_and_pad_mask_isolation",
+      "ok": true
+    },
+    {
+      "check": "8_korean_roundtrip_decode_samples",
+      "ok": true
+    }
+  ],
+  "splits": {
+    "train": {
+      "sha256_ok": true,
+      "num_tokens": 171980804,
+      "num_paragraphs": 2460414,
+      "unk_count": 0,
+      "raw_pad_count": 0,
+      "max_token_id": 32767,
+      "num_blocks": 818548,
+      "packing_efficiency": 0.810435,
+      "valid_targets": 167393157
+    },
+    "val": {
+      "sha256_ok": true,
+      "num_tokens": 10847590,
+      "num_paragraphs": 158315,
+      "unk_count": 0,
+      "raw_pad_count": 0,
+      "max_token_id": 32767,
+      "num_blocks": 51501,
+      "packing_efficiency": 0.813144,
+      "valid_targets": 10564007
+    }
+  },
+  "decoded_samples": {
+    "train": [
+      "고야마못은 돗토리현 돗토리시 남서부에 위치한 기수호이다. 이름은 못이지만 커다란 석호다. 고대에는 만이었으나, 사구의 발달과 퇴적으로 바다에서 분리되어 석호가 되었다. 일본에서 못으로 표기된 수체들 중 고야마못이 가장 크다.둘레 16 km,",
+      "기누가사 데이노스케는 일본의 배우이자 영화 감독이다. 본명은 고가메 데이노스케이며, 미에현 출신이다. 영화 《지옥문》으로 1954년 칸 영화제 황금종려상을 수상했다.올림픽 페세팔로는 올림픽에서 페세팔로로 경기를 겨루는 올림픽 경기 종목이다. 1952년 하계 올림픽에",
+      "길태언 외(2023)는 경상 분지와 영남 육괴의 경계에 위치한 평해 분지의 지층과 분지의 경계, 내부 지질구조를 분석하였다. 울진군 평해읍의 평해 분지는 약 4 km의 연장과 최대 1 km의 폭을 가지며 북북동 방향으로 길쭉한 인장틈"
+    ],
+    "val": [
+      "오스트레일리아 원주민 신화에서 바아이메 (바아야미 또는 바아야마 또는 비아메에)은 호주 동남부 호주인의 여러 언어 집단 (예를 들면 워나루아, 카밀라로이, 에오라, 다르킨중, 위라주리)의 드리밍에 나타나는 창조신",
+      "초기 청동기 시대에 원시 일리리아 부족은 현재의 알바니아에서 트리에스테까지 뻗어 있는 지역에 정착했다. 슬로베니아 영토는 로마 제국의 일부였으며 고대 후기와 중세 초기에 있었던 이주 시대의 침입으로 황폐해졌다. 판노니아 평원에서 이탈리아로 가는 주요 경로는 현재의 슬로베니아를 통과했다.",
+      "전 국토의 겨우 3% 정도가 농사를 지을 수 있는 땅이며 산업인구의 11.9%가 제1차 산업에 종사하고 있다. 따라서 식량은 자급자족이 어려운 실정이다. 그러나 어업은 활발하여 대구·청어·정어리 등의 어획고는 세계 수위를 다툰다"
+    ]
+  }
+}

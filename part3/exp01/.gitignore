@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+dataset/*.bin
+dataset/*.npy
+checkpoints/
+logs/
+.DS_Store

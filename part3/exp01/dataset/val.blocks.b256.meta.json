@@ -1,0 +1,15 @@
+{
+  "num_tokens": 10847590,
+  "block_size": 256,
+  "bos_id": 2,
+  "num_paragraphs": 158315,
+  "num_blocks": 51501,
+  "num_truncated_paragraphs": 1617,
+  "truncated_dropped_tokens": 125268,
+  "num_valid_targets": 10564007,
+  "num_pad_tokens": 2463551,
+  "pad_ratio": 0.186856,
+  "packing_efficiency": 0.813144,
+  "bin_file": "val.bin",
+  "bin_size_bytes": 21695180
+}
