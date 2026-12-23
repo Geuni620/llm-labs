@@ -1,0 +1,12 @@
+{
+  "steady_ms_per_step": 31.2,
+  "val_500blk_sec": 0.86,
+  "target_epochs": 4.0,
+  "total_steps": 102316,
+  "eta_hours": 0.92,
+  "eta_minutes": 55.4,
+  "est_cost_krw": 1248,
+  "pilot_final_val_ce": 6.971491,
+  "pilot_final_val_bpb": 1.778698,
+  "pilot_last_grad_norm": 0.5399
+}

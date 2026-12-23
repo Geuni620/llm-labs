@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Part 3 Exp 02 Dashboard</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: var(--font-sans, -apple-system, BlinkMacSystemFont, sans-serif); color: var(--foreground); }
+  .leg { display: flex; flex-wrap: wrap; gap: 14px; font-size: 11.5px; color: var(--muted-foreground); font-weight: 600; margin-bottom: 10px; }
+  .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 5px; vertical-align: middle; }
+  .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-bottom: 12px; }
+  .kpi { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius, 10px); padding: 12px 14px; }
+  .kpi-l { font-size: 11px; color: var(--muted-foreground); font-weight: 600; }
+  .kpi-v { font-size: 18px; font-weight: 800; margin-top: 3px; font-family: var(--font-mono, ui-monospace, monospace); }
+  .kpi-s { font-size: 10.5px; color: var(--muted-foreground); margin-top: 2px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 12px; }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius, 10px); padding: 14px 16px; }
+  .ch { font-size: 13px; font-weight: 700; margin-bottom: 2px; color: var(--foreground); }
+  .cs { font-size: 11px; color: var(--muted-foreground); margin-bottom: 8px; }
+  .tbl-wrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 11px; margin-top: 4px; }
+  th, td { padding: 6px 6px; border-bottom: 1px solid var(--border); text-align: right; white-space: nowrap; }
+  th:first-child, td:first-child { text-align: left; font-weight: 700; }
+  th { color: var(--muted-foreground); font-size: 10.5px; }
+  .mono { font-family: var(--font-mono, ui-monospace, monospace); }
+  .note { font-size: 11px; color: var(--muted-foreground); margin-top: 10px; line-height: 1.5; }
+</style>
+</head>
+<body>
+  <div class="leg">
+    <span><span class="dot" style="background:var(--chart-3)"></span>Tiny 8.95M (4ep)</span>
+    <span><span class="dot" style="background:var(--chart-1)"></span>Medium 33.83M (4ep)</span>
+    <span><span class="dot" style="background:var(--chart-2)"></span>Large 90.38M (3ep)</span>
+    <span>동일 한국어 위키 BPE 32,768 · ctx=256 · Full Val 10.56M 타깃</span>
+  </div>
+
+  <div class="kpis">
+    <div class="kpi">
+      <div class="kpi-l">Tiny (8.95M · 4ep)</div>
+      <div class="kpi-v" style="color:var(--chart-3)">1.2578 bpb</div>
+      <div class="kpi-s">PPL 138.38 · best@98k</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-l">Medium (33.83M · 4ep)</div>
+      <div class="kpi-v" style="color:var(--chart-1)">1.1173 bpb</div>
+      <div class="kpi-s">PPL 79.78 · best@102k</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-l">Large (90.38M · 3ep)</div>
+      <div class="kpi-v" style="color:var(--chart-2)">1.0588 bpb</div>
+      <div class="kpi-s">PPL 63.42 · -21.1% vs Part2</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-l">20-프롬프트 (CUDA T=0.8)</div>
+      <div class="kpi-v">EOS 100%</div>
+      <div class="kpi-s">Large rep4 2.65% (Tiny 12.64%)</div>
+    </div>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <div class="ch">1. 모델 크기별 검증 BPB 추이</div>
+      <div class="cs">Large는 Ep 1.88만에 Medium 4에폭 최종 성능 돌파</div>
+      <svg viewBox="0 0 330 185" style="width:100%;height:185px;display:block;"><line x1="38" y1="145.6" x2="318" y2="145.6" stroke="var(--border)"/><text x="33" y="149.1" text-anchor="end" font-size="9.5" fill="var(--muted-foreground)" class="mono">1.05</text><line x1="38" y1="118.9" x2="318" y2="118.9" stroke="var(--border)"/><text x="33" y="122.4" text-anchor="end" font-size="9.5" fill="var(--muted-foreground)" class="mono">1.15</text><line x1="38" y1="92.2" x2="318" y2="92.2" stroke="var(--border)"/><text x="33" y="95.7" text-anchor="end" font-size="9.5" fill="var(--muted-foreground)" class="mono">1.25</text><line x1="38" y1="65.5" x2="318" y2="65.5" stroke="var(--border)"/><text x="33" y="69.0" text-anchor="end" font-size="9.5" fill="var(--muted-foreground)" class="mono">1.35</text><line x1="38" y1="38.7" x2="318" y2="38.7" stroke="var(--border)"/><text x="33" y="42.2" text-anchor="end" font-size="9.5" fill="var(--muted-foreground)" class="mono">1.45</text><text x="38.0" y="174" text-anchor="middle" font-size="9.5" fill="var(--muted-foreground)">Ep 0</text><text x="105.5" y="174" text-anchor="middle" font-size="9.5" fill="var(--muted-foreground)">Ep 1</text><text x="172.9" y="174" text-anchor="middle" font-size="9.5" fill="var(--muted-foreground)">Ep 2</text><text x="240.4" y="174" text-anchor="middle" font-size="9.5" fill="var(--muted-foreground)">Ep 3</text><text x="307.9" y="174" text-anchor="middle" font-size="9.5" fill="var(--muted-foreground)">Ep 4</text><line x1="38" y1="67.7" x2="318" y2="67.7" stroke="var(--destructive)" stroke-width="1.4" stroke-dasharray="5,3"/><text x="316" y="63.7" text-anchor="end" font-size="9" font-weight="700" fill="var(--destructive)">Part 2 NPLM 1.342</text><path d="M43.3,22.5 L48.6,51.1 L53.8,57.9 L59.1,61.8 L64.4,63.1 L69.7,66.2 L74.9,66.9 L80.2,67.1 L85.5,67.5 L90.8,70.4 L96.0,70.3 L101.3,70.8 L106.6,71.6 L111.9,72.0 L117.1,72.1 L122.4,73.2 L127.7,73.7 L133.0,74.7 L138.2,75.2 L143.5,75.2 L148.8,75.8 L154.1,77.5 L159.3,77.4 L164.6,77.4 L169.9,77.8 L175.2,79.7 L180.4,79.6 L185.7,80.9 L191.0,82.2 L196.3,82.3 L201.5,82.0 L206.8,83.3 L212.1,84.7 L217.4,85.0 L222.6,85.5 L227.9,86.7 L233.2,88.4 L238.5,88.4 L243.7,89.6 L249.0,89.8 L254.3,91.5 L259.6,92.2 L264.8,92.1 L270.1,93.5 L275.4,94.4 L280.7,94.6 L285.9,95.2 L291.2,95.8 L296.5,96.3 L301.8,95.2 L307.0,95.8 L307.9,95.8" fill="none" stroke="var(--chart-3)" stroke-width="2.2"/><circle cx="296.5" cy="90.1" r="4" fill="var(--chart-3)" stroke="var(--card)" stroke-width="1.5"/><path d="M43.3,36.4 L48.6,68.1 L53.8,78.0 L59.1,84.5 L64.4,88.0 L69.7,91.7 L74.9,93.7 L80.2,95.0 L85.5,96.2 L90.8,99.5 L96.0,100.2 L101.3,100.7 L106.6,102.0 L111.9,102.7 L117.1,103.2 L122.4,104.4 L127.7,105.3 L133.0,106.3 L138.2,107.0 L143.5,107.8 L148.8,108.0 L154.1,109.5 L159.3,110.8 L164.6,110.9 L169.9,111.6 L175.2,112.8 L180.4,114.2 L185.7,114.9 L191.0,116.6 L196.3,117.5 L201.5,117.8 L206.8,119.4 L212.1,120.4 L217.4,121.7 L222.6,122.6 L227.9,124.1 L233.2,125.5 L238.5,126.5 L243.7,127.7 L249.0,128.0 L254.3,129.8 L259.6,130.5 L264.8,131.2 L270.1,132.3 L275.4,133.2 L280.7,134.0 L285.9,134.5 L291.2,135.4 L296.5,136.1 L301.8,135.9 L307.0,136.4 L307.9,136.6" fill="none" stroke="var(--chart-1)" stroke-width="2.2"/><circle cx="307.9" cy="127.6" r="4" fill="var(--chart-1)" stroke="var(--card)" stroke-width="1.5"/><path d="M43.3,36.6 L48.6,75.2 L53.8,89.3 L59.1,96.2 L64.4,101.1 L69.7,105.8 L74.9,108.1 L80.2,110.0 L85.5,112.8 L90.8,115.9 L96.0,117.4 L101.3,118.8 L106.6,120.4 L111.9,121.5 L117.1,122.8 L122.4,125.2 L127.7,126.4 L133.0,128.3 L138.2,129.7 L143.5,130.8 L148.8,132.3 L154.1,134.1 L159.3,135.9 L164.6,137.0 L169.9,138.1 L175.2,139.7 L180.4,141.5 L185.7,142.6 L191.0,144.4 L196.3,145.8 L201.5,146.6 L206.8,147.7 L212.1,149.0 L217.4,150.2 L222.6,151.0 L227.9,151.8 L233.2,152.5 L238.5,152.7 L240.4,152.6" fill="none" stroke="var(--chart-2)" stroke-width="2.2"/><circle cx="238.5" cy="143.3" r="4" fill="var(--chart-2)" stroke="var(--card)" stroke-width="1.5"/></svg>
+    </div>
+    <div class="card">
+      <div class="ch">2. 일반화 갭 (Est. Full Val − Train CE)</div>
+      <div class="cs">동일 Ep 3에서 Large(+0.183)가 Tiny(+0.059)의 3.1배</div>
+      <svg viewBox="0 0 330 185" style="width:100%;height:185px;display:block;"><line x1="42" y1="143.2" x2="318" y2="143.2" stroke="var(--muted-foreground)" stroke-opacity="0.55"/><text x="37" y="146.8" text-anchor="end" font-size="9.5" fill="var(--muted-foreground)" class="mono">+0.00</text><line x1="42" y1="117.0" x2="318" y2="117.0" stroke="var(--border)" stroke-opacity="1"/><text x="37" y="120.5" text-anchor="end" font-size="9.5" fill="var(--muted-foreground)" class="mono">+0.05</text><line x1="42" y1="90.8" x2="318" y2="90.8" stroke="var(--border)" stroke-opacity="1"/><text x="37" y="94.3" text-anchor="end" font-size="9.5" fill="var(--muted-foreground)" class="mono">+0.10</text><line x1="42" y1="64.5" x2="318" y2="64.5" stroke="var(--border)" stroke-opacity="1"/><text x="37" y="68.0" text-anchor="end" font-size="9.5" fill="var(--muted-foreground)" class="mono">+0.15</text><line x1="42" y1="38.2" x2="318" y2="38.2" stroke="var(--border)" stroke-opacity="1"/><text x="37" y="41.8" text-anchor="end" font-size="9.5" fill="var(--muted-foreground)" class="mono">+0.20</text><text x="80.3" y="174" text-anchor="middle" font-size="9.5" fill="var(--muted-foreground)">Ep 1</text><text x="157.0" y="174" text-anchor="middle" font-size="9.5" fill="var(--muted-foreground)">Ep 2</text><text x="233.7" y="174" text-anchor="middle" font-size="9.5" fill="var(--muted-foreground)">Ep 3</text><text x="310.3" y="174" text-anchor="middle" font-size="9.5" fill="var(--muted-foreground)">Ep 4</text><path d="M45.6,131.3 L51.6,123.7 L57.6,92.6 L63.6,110.4 L69.6,108.2 L75.6,115.4 L81.6,128.4 L87.6,121.2 L93.6,127.3 L99.6,130.1 L105.6,118.5 L111.6,108.1 L117.6,99.6 L123.6,116.4 L129.6,120.1 L135.5,132.6 L141.5,107.3 L147.5,102.4 L153.5,118.2 L159.5,125.1 L165.5,100.7 L171.5,118.7 L177.5,129.4 L183.5,140.0 L189.5,116.7 L195.5,99.6 L201.5,115.7 L207.5,117.3 L213.5,116.9 L219.5,124.5 L225.5,128.1 L231.5,112.5 L237.5,113.6 L243.4,106.4 L249.4,122.9 L255.4,127.1 L261.4,90.5 L267.4,122.5 L273.4,145.7 L279.4,116.4 L285.4,103.7 L291.4,98.5 L297.4,120.6 L303.4,124.3 L309.4,103.9 L310.3,97.5" fill="none" stroke="var(--chart-3)" stroke-width="2.2"/><circle cx="310.3" cy="97.5" r="3.6" fill="var(--chart-3)" stroke="var(--card)" stroke-width="1.4"/><path d="M45.6,119.4 L51.6,109.3 L57.6,72.5 L63.6,93.5 L69.6,94.2 L75.6,102.6 L81.6,108.0 L87.6,92.3 L93.6,104.3 L99.6,103.6 L105.6,89.6 L111.6,87.3 L117.6,81.1 L123.6,102.7 L129.6,100.6 L135.5,109.0 L141.5,89.0 L147.5,85.0 L153.5,102.2 L159.5,94.1 L165.5,76.3 L171.5,90.3 L177.5,99.7 L183.5,111.3 L189.5,86.7 L195.5,73.8 L201.5,91.5 L207.5,100.8 L213.5,101.0 L219.5,113.3 L225.5,107.8 L231.5,93.8 L237.5,82.9 L243.4,63.7 L249.4,83.4 L255.4,92.6 L261.4,63.6 L267.4,89.9 L273.4,108.4 L279.4,82.1 L285.4,62.5 L291.4,66.6 L297.4,80.1 L303.4,90.4 L309.4,70.7 L310.3,63.5" fill="none" stroke="var(--chart-1)" stroke-width="2.2"/><circle cx="310.3" cy="63.5" r="3.6" fill="var(--chart-1)" stroke="var(--card)" stroke-width="1.4"/><path d="M45.6,117.7 L51.6,105.6 L57.6,76.1 L63.6,89.5 L69.6,90.3 L75.6,105.0 L81.6,103.7 L87.6,78.8 L93.6,92.5 L99.6,97.2 L105.6,77.6 L111.6,79.4 L117.6,76.8 L123.6,94.6 L129.6,94.1 L135.5,104.3 L141.5,80.6 L147.5,77.0 L153.5,92.1 L159.5,67.1 L165.5,32.9 L171.5,47.0 L177.5,54.5 L183.5,68.9 L189.5,44.8 L195.5,31.4 L201.5,52.8 L207.5,56.3 L213.5,57.9 L219.5,76.9 L225.5,62.8 L231.5,45.5 L233.7,47.2" fill="none" stroke="var(--chart-2)" stroke-width="2.2"/><circle cx="233.7" cy="47.2" r="3.6" fill="var(--chart-2)" stroke="var(--card)" stroke-width="1.4"/><text x="47" y="24" font-size="9" font-weight="700" fill="var(--chart-2)">Ep3 갭: Large +0.183 · Med +0.094 · Tiny +0.059</text></svg>
+    </div>
+    <div class="card">
+      <div class="ch">3. 온도별 4-gram 반복률 (3모델 × 5온도)</div>
+      <div class="cs">T≤0.3은 전 모델 반복 붕괴(30~48%) · T=0.7~1.0 최적</div>
+      <svg viewBox="0 0 330 185" style="width:100%;height:185px;display:block;"><rect x="163.0" y="12" width="87.5" height="147" fill="var(--chart-2)" fill-opacity="0.10" rx="4"/><line x1="38" y1="159.0" x2="308" y2="159.0" stroke="var(--border)"/><text x="33" y="162.5" text-anchor="end" font-size="9.5" fill="var(--muted-foreground)" class="mono">0%</text><line x1="38" y1="118.9" x2="308" y2="118.9" stroke="var(--border)"/><text x="33" y="122.4" text-anchor="end" font-size="9.5" fill="var(--muted-foreground)" class="mono">15%</text><line x1="38" y1="78.8" x2="308" y2="78.8" stroke="var(--border)"/><text x="33" y="82.3" text-anchor="end" font-size="9.5" fill="var(--muted-foreground)" class="mono">30%</text><line x1="38" y1="38.7" x2="308" y2="38.7" stroke="var(--border)"/><text x="33" y="42.2" text-anchor="end" font-size="9.5" fill="var(--muted-foreground)" class="mono">45%</text><text x="38.0" y="174" text-anchor="middle" font-size="9.5" fill="var(--muted-foreground)" class="mono">T=0.0</text><text x="105.5" y="174" text-anchor="middle" font-size="9.5" fill="var(--muted-foreground)" class="mono">T=0.3</text><text x="173.0" y="174" text-anchor="middle" font-size="9.5" fill="var(--muted-foreground)" class="mono">T=0.7</text><text x="240.5" y="174" text-anchor="middle" font-size="9.5" fill="var(--muted-foreground)" class="mono">T=1.0</text><text x="308.0" y="174" text-anchor="middle" font-size="9.5" fill="var(--muted-foreground)" class="mono">T=1.3</text><path d="M38.0,59.2 L105.5,29.9 L173.0,112.3 L240.5,152.5 L308.0,158.7" fill="none" stroke="var(--chart-3)" stroke-width="2.2"/><circle cx="38.0" cy="59.2" r="3.4" fill="var(--chart-3)" stroke="var(--card)" stroke-width="1.3"/><circle cx="105.5" cy="29.9" r="3.4" fill="var(--chart-3)" stroke="var(--card)" stroke-width="1.3"/><circle cx="173.0" cy="112.3" r="3.4" fill="var(--chart-3)" stroke="var(--card)" stroke-width="1.3"/><circle cx="240.5" cy="152.5" r="3.4" fill="var(--chart-3)" stroke="var(--card)" stroke-width="1.3"/><circle cx="308.0" cy="158.7" r="3.4" fill="var(--chart-3)" stroke="var(--card)" stroke-width="1.3"/><path d="M38.0,79.9 L105.5,79.2 L173.0,141.5 L240.5,157.7 L308.0,158.5" fill="none" stroke="var(--chart-1)" stroke-width="2.2"/><circle cx="38.0" cy="79.9" r="3.4" fill="var(--chart-1)" stroke="var(--card)" stroke-width="1.3"/><circle cx="105.5" cy="79.2" r="3.4" fill="var(--chart-1)" stroke="var(--card)" stroke-width="1.3"/><circle cx="173.0" cy="141.5" r="3.4" fill="var(--chart-1)" stroke="var(--card)" stroke-width="1.3"/><circle cx="240.5" cy="157.7" r="3.4" fill="var(--chart-1)" stroke="var(--card)" stroke-width="1.3"/><circle cx="308.0" cy="158.5" r="3.4" fill="var(--chart-1)" stroke="var(--card)" stroke-width="1.3"/><path d="M38.0,53.0 L105.5,59.1 L173.0,150.8 L240.5,152.1 L308.0,158.3" fill="none" stroke="var(--chart-2)" stroke-width="2.2"/><circle cx="38.0" cy="53.0" r="3.4" fill="var(--chart-2)" stroke="var(--card)" stroke-width="1.3"/><circle cx="105.5" cy="59.1" r="3.4" fill="var(--chart-2)" stroke="var(--card)" stroke-width="1.3"/><circle cx="173.0" cy="150.8" r="3.4" fill="var(--chart-2)" stroke="var(--card)" stroke-width="1.3"/><circle cx="240.5" cy="152.1" r="3.4" fill="var(--chart-2)" stroke="var(--card)" stroke-width="1.3"/><circle cx="308.0" cy="158.3" r="3.4" fill="var(--chart-2)" stroke="var(--card)" stroke-width="1.3"/><text x="206.8" y="24" text-anchor="middle" font-size="9" font-weight="700" fill="var(--chart-2)">권장 T=0.7~1.0</text></svg>
+    </div>
+    <div class="card">
+      <div class="ch">4. 핵심 지표 & best.pt vs last.pt 요약</div>
+      <div class="cs">Full Val (51,501블록) · 20-프롬프트(CUDA) · Temp Sweep</div>
+      <div class="tbl-wrap">
+        <table>
+          <thead>
+            <tr><th>모델</th><th>best PPL</th><th>last PPL</th><th>EOS(20p)</th><th>rep4@0.7</th></tr>
+          </thead>
+          <tbody class="mono">
+            <tr><td><span class="dot" style="background:var(--chart-3)"></span>Tiny</td><td>138.38</td><td>138.52</td><td>86.7%</td><td>17.48%</td></tr>
+            <tr><td><span class="dot" style="background:var(--chart-1)"></span>Medium</td><td>79.78</td><td>79.78</td><td>96.7%</td><td>6.54%</td></tr>
+            <tr><td><span class="dot" style="background:var(--chart-2)"></span>Large</td><td>63.42</td><td>63.47</td><td>100.0%</td><td>3.06%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="note">
+        • <b>best.pt 보호:</b> Tiny(@98k)·Large(@76k) 모두 마지막 스텝 반등 후 Full Val에서 best.pt가 last.pt 대비 우세.<br/>
+        • <b>한계:</b> 90M에서 문장 유창성·종료율은 크게 개선되나, 고유명사·수치 사실 환각은 여전히 존재.
+      </div>
+    </div>
+  </div>
+</body>
+</html>

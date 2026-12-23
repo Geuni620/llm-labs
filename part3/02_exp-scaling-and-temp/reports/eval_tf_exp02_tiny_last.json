@@ -1,0 +1,24 @@
+{
+  "checkpoint": "/home/geuni/part3/02_exp-scaling-and-temp/checkpoints/tf_exp02_tiny/last.pt",
+  "checkpoint_sha256": "0050bd21918ff671c4c5a6ed5c4d4c2af0e55ad319c370c9d25f40386a850aeb",
+  "checkpoint_step": 102316,
+  "split": "val",
+  "scope": "full_val",
+  "blocks_evaluated": 51501,
+  "total_split_blocks": 51501,
+  "manifest_sha256": "3fed80596d5b911d919f932608885893ece6df7a39a64d59b36e7b9e3a663b43",
+  "split_bin_sha256": "b890f6bdedc3a5a9619d716a93418f23075d2ba7438deb863685092f2084db0b",
+  "device": "cuda",
+  "dtype": "torch.bfloat16",
+  "elapsed_sec": 38.17,
+  "metrics": {
+    "ce_loss": 4.931031313819297,
+    "ppl": 138.5222986594409,
+    "bpb": 1.2580978578154973,
+    "raw_manifest_bpb": 1.2433541635562673,
+    "evaluated_valid_targets": 10564007,
+    "manifest_valid_targets": 10689275,
+    "manifest_utf8_bytes": 60443016,
+    "target_coverage": 0.9882809638633115
+  }
+}
