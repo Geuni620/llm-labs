@@ -1,4 +1,4 @@
-# GCP 서울 L4 GPU 학습 실행 런북 (`part3/exp01`)
+# GCP 서울 L4 GPU 학습 실행 런북 (`part3/01_exp-ko-wiki-tf`)
 
 GPU를 직접 켜고, 중간 스냅샷으로 안전하게 학습한 뒤, 끝나면 VM과 디스크까지 완전히 삭제하기 위한 단계별 가이드입니다.
 
@@ -21,7 +21,7 @@ GPU를 직접 켜고, 중간 스냅샷으로 안전하게 학습한 뒤, 끝나�
 ## 1. 로컬에서 업로드용 묶음 생성 (~365 MB)
 
 ```bash
-cd /Users/geuni/Desktop/hong-labs/part3/exp01
+cd /Users/geuni/Desktop/hong-labs/part3/01_exp-ko-wiki-tf
 tar -czf /tmp/part3_exp01_bundle.tar.gz \
   requirements.txt src tokenizer dataset reports/part2_baseline.json
 ls -lh /tmp/part3_exp01_bundle.tar.gz
@@ -161,7 +161,7 @@ python src/eval_prompts.py checkpoints/tf_exp01/best.pt \
 PROJECT_ID=nplm-gpu-20261212
 ZONE=asia-northeast3-a
 VM_NAME=tf-exp01-l4
-LOCAL_OUT=/Users/geuni/Desktop/hong-labs/part3/exp01
+LOCAL_OUT=/Users/geuni/Desktop/hong-labs/part3/01_exp-ko-wiki-tf
 
 mkdir -p "$LOCAL_OUT/checkpoints/tf_exp01" "$LOCAL_OUT/logs/tf_exp01"
 
