@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>파라미터는 어떻게 세나: part2와 part3</title>
+<script>
+// 브라우저에서 단독으로 열면 자체 색상과 여백을 씁니다.
+if (!getComputedStyle(document.documentElement).getPropertyValue('--background').trim()) document.documentElement.classList.add('alone');
+</script>
+<style>
+  .alone { color-scheme: light dark;
+    --background: light-dark(#ffffff, #101214); --foreground: light-dark(#17191c, #eceef0); --muted-foreground: light-dark(#5b626b, #9aa2ab);
+    --secondary: light-dark(#f1f3f5, #1c2024); --border: light-dark(#d5dade, #30363c); --chart-1: light-dark(#1f5fd6, #6ea8ff); --ring: var(--chart-1);
+    --font-sans: Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+    background: var(--background); }
+  .alone body { max-width: 760px; margin: 0 auto; padding: 48px 20px 72px; }
+  body { margin: 0; font-family: var(--font-sans); color: var(--foreground); font-size: 16px; line-height: 1.7; word-break: keep-all; font-variant-numeric: tabular-nums; }
+  h1 { font-size: 28px; line-height: 1.35; letter-spacing: -.01em; margin: 0 0 12px; text-wrap: balance; }
+  h2 { font-size: 20px; line-height: 1.4; margin: 56px 0 8px; }
+  h3 { font-size: 16px; margin: 24px 0 6px; }
+  p { margin: 0 0 12px; }
+  .key { display: flex; flex-wrap: wrap; gap: 2px 20px; color: var(--muted-foreground); font-size: 14px; margin: 24px 0 14px; }
+  .key b { color: var(--foreground); }
+  .key b.p, .p { color: var(--chart-1); font-weight: 700; }
+  svg { display: block; width: 100%; }
+  svg text { font-family: var(--font-sans); fill: var(--foreground); }
+  svg .dim, svg .lab { fill: var(--muted-foreground); }
+  svg .p, svg .pt { fill: var(--chart-1); font-weight: 700; }
+  svg .inv { fill: var(--background); }
+  .wire { stroke: var(--chart-1); fill: none; }
+  .flow { stroke: var(--foreground); stroke-width: 1.5; fill: none; }
+  .cell { fill: var(--chart-1); }
+  .node { fill: var(--background); stroke: var(--foreground); stroke-width: 1.5; }
+  .win { stroke-width: 4; }
+  .chip { fill: var(--secondary); stroke: var(--border); }
+  .solid { fill: var(--foreground); }
+  .box, .pill { fill: var(--background); stroke: var(--chart-1); stroke-width: 1.5; }
+  .count { width: 100%; border-collapse: collapse; margin-top: 12px; }
+  .count td { padding: 10px 0; border-top: 1px solid var(--border); vertical-align: top; }
+  .count td:first-child { padding-right: 16px; }
+  .count td:last-child { text-align: right; white-space: nowrap; }
+  .count small { display: block; font-size: 14px; color: var(--muted-foreground); }
+  .count tr:last-child td { border-top: 2px solid var(--foreground); font-weight: 700; vertical-align: baseline; }
+  .count tr:last-child td:last-child { font-size: 24px; line-height: 1.3; }
+  .ask { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 16px 0; }
+  .ask button { font: inherit; font-weight: 600; min-width: 64px; min-height: 44px; padding: 4px 18px; border-radius: 999px; border: 1.5px solid var(--border); background: transparent; color: var(--foreground); cursor: pointer; }
+  .ask button[aria-pressed="true"] { background: var(--foreground); color: var(--background); border-color: var(--foreground); }
+  .ask button:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+  #tiny table { border-collapse: collapse; margin-bottom: 24px; }
+  #tiny th { font-weight: 400; font-size: 14px; color: var(--muted-foreground); padding: 4px 18px; }
+  #tiny td { padding: 6px 18px; text-align: center; border: 1px solid var(--border); }
+  #tiny td:first-child { font-weight: 600; }
+  #tiny tr.on td { background: var(--secondary); }
+  #tiny tbody tr:not(.on) td { opacity: .55; }
+  #tiny svg text { font-size: 14px; }
+  #tiny svg .lab { font-size: 13px; }
+  #tiny .wire { stroke-width: 2; }
+  #calc { margin: 8px 0 20px; }
+  .src { margin-top: 56px; padding-top: 16px; border-top: 1px solid var(--border); font-size: 14px; color: var(--muted-foreground); }
+  [hidden] { display: none; }
+  .tabs { display: flex; gap: 24px; border-bottom: 1px solid var(--border); margin: 20px 0 24px; }
+  .tabs button { font: inherit; font-weight: 600; background: none; border: 0; border-bottom: 3px solid transparent; margin-bottom: -1px; padding: 8px 2px; min-height: 44px; color: var(--muted-foreground); cursor: pointer; }
+  .tabs button[aria-selected="true"] { color: var(--foreground); border-color: var(--chart-1); }
+  .tabs button:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; border-radius: 4px; }
+  #ask3 { gap: 8px; } #ask3 button { min-width: 48px; padding: 4px 14px; }
+  #bars div { display: grid; grid-template-columns: 44px 1fr 52px; gap: 12px; align-items: center; min-height: 32px; }
+  #bars i { height: 14px; border-radius: 3px; background: var(--secondary); display: block; }
+  #bars u { display: block; height: 100%; border-radius: 3px; background: var(--foreground); }
+  #bars span:last-child { text-align: right; } #bars .off { color: var(--muted-foreground); } #bars .off i { background: none; border-top: 1px dashed var(--border); height: 0; }
+  .cmp { width: 100%; border-collapse: collapse; margin-top: 12px; }
+  .cmp th, .cmp td { text-align: left; padding: 8px 12px 8px 0; border-top: 1px solid var(--border); vertical-align: top; }
+  .cmp thead th { border-top: 0; font-size: 14px; color: var(--muted-foreground); } .cmp tbody th { font-weight: 400; color: var(--muted-foreground); }
+</style>
+</head>
+<body>
+<h1>파라미터는 어떻게 세나</h1>
+<div class="tabs" role="tablist" aria-label="모델">
+  <button role="tab" id="t2" aria-controls="p2" aria-selected="true">part2</button>
+  <button role="tab" id="t3" aria-controls="p3" aria-selected="false" tabindex="-1">part3</button>
+</div>
+<div id="p2" role="tabpanel" aria-labelledby="t2">
+<p>파라미터 약 688만 개짜리 신경망입니다. 토큰 8개를 보고 다음 단어를 고릅니다. 위에서 아래로 따라가면 됩니다.</p>
+<div class="key"><span><b>왼쪽 숫자</b> 지나가는 숫자</span><span><b class="p">파란 숫자</b> 모델이 가지고 있는 숫자 = 파라미터</span></div>
+<div id="g"></div>
+
+<h2>파란 숫자를 모두 더하기</h2>
+<p>표는 칸을 세고, 층은 선을 셉니다. 편향은 계산 끝에 한 번 더해 주는 숫자로, 은닉층과 출력층의 칸마다 1개씩 있습니다.</p>
+<table class="count"><tbody>
+<tr><td>임베딩 표<small>단어 35,328줄 × 64칸</small></td><td class="p">2,260,992</td></tr>
+<tr><td>은닉층의 선<small>들어오는 숫자 512개 × 128칸</small></td><td class="p">65,536</td></tr>
+<tr><td>출력층의 선<small>들어오는 숫자 128개 × 35,328칸</small></td><td class="p">4,521,984</td></tr>
+<tr><td>편향<small>은닉층 128개 + 출력층 35,328개</small></td><td class="p">35,456</td></tr>
+<tr><td>파라미터</td><td class="p">6,883,968</td></tr>
+</tbody></table>
+
+<h2>파라미터 8개짜리 모델로 해보기</h2>
+<p>앞 단어를 보고 “먹다”와 “마시다” 중 하나를 고르는 모델입니다. 단어를 바꿔도 <span class="p">파란 숫자</span>는 그대로입니다. 표에 4개, 선에 4개라서 파라미터는 8개입니다.</p>
+<div id="tiny">
+  <div class="ask"><span>앞 단어</span><button data-k="밥">밥</button><button data-k="물">물</button></div>
+  <h3>표에서 그 단어의 줄을 꺼냅니다</h3>
+  <table><thead><tr><th></th><th>음식 느낌</th><th>음료 느낌</th></tr></thead>
+  <tbody><tr data-k="밥"><td>밥</td><td class="p">0.9</td><td class="p">0.1</td></tr><tr data-k="물"><td>물</td><td class="p">0.1</td><td class="p">0.9</td></tr></tbody></table>
+  <h3>선에 적힌 숫자를 곱해서 더합니다</h3>
+  <div id="net"></div>
+  <div id="calc" aria-live="polite"></div>
+</div>
+
+<h2>헷갈리기 쉬운 것</h2>
+<h3>64는 64비트인가?</h3>
+<p>아닙니다. 단어 하나를 설명하는 숫자의 개수입니다. 비트는 숫자 하나를 저장하는 크기이고, 이 모델은 32비트를 씁니다.</p>
+<h3>표에는 226만 개가 있는데 왜 512개만 나오나?</h3>
+<p>표 전체에서 문장에 나온 토큰 8개의 줄만 꺼내기 때문입니다. 8줄 × 64개 = 512개이고, 나머지 줄은 표에 그대로 있습니다.</p>
+<h3>512개가 어떻게 128개로 줄어드나?</h3>
+<p>은닉층의 한 칸이 512개를 전부 보고 숫자 1개를 만듭니다. 이런 칸이 128개라서 128개가 나옵니다.</p>
+<h3>65,536개가 출력층으로 가나?</h3>
+<p>아닙니다. 출력층으로 가는 것은 128개입니다. 65,536은 그 128개를 만들 때 쓰는 선의 개수입니다.</p>
+<h3>출력층은 왜 35,328칸인가?</h3>
+<p>사전에 있는 단어마다 점수를 하나씩 매겨야 하기 때문입니다. 사전에 단어를 추가하면 출력층도 한 칸 늘어납니다.</p>
+
+<p class="src">층의 크기와 파라미터 수는 llm-labs part2 모델의 실제 값입니다. 예문과 고른 단어, 8개짜리 모델의 숫자는 설명용으로 만든 것입니다. 실제 모델은 띄어쓰기도 토큰 1개로 세고, 은닉층에서 더한 값을 tanh로 -1과 1 사이로 바꿉니다.</p>
+</div>
+<div id="p3" role="tabpanel" aria-labelledby="t3" hidden>
+<p>파라미터 약 3,383만 개짜리 트랜스포머입니다. 토큰을 256개까지 보고 다음 토큰을 고릅니다. part3에서 만든 세 크기 중 가운데인 Medium 모델입니다.</p>
+<div class="key"><span><b>왼쪽 숫자</b> 지나가는 숫자</span><span><b class="p">파란 숫자</b> 모델이 가지고 있는 숫자 = 파라미터</span></div>
+<div id="g3"></div>
+
+<h2>part2와 달라진 점</h2>
+<table class="cmp"><thead><tr><th></th><th>part2</th><th>part3</th></tr></thead><tbody>
+<tr><th>한 번에 보는 토큰</th><td>8개</td><td>최대 256개</td></tr>
+<tr><th>토큰 하나의 숫자</th><td>64개</td><td>384개</td></tr>
+<tr><th>토큰을 섞는 방법</th><td>한 줄로 이어 붙여 은닉층에 넣음</td><td>어텐션으로 앞 토큰을 골라 봄</td></tr>
+<tr><th>중간 층</th><td>은닉층 1개</td><td>블록 12개</td></tr>
+<tr><th>출력층</th><td>표를 따로 가짐</td><td>임베딩 표를 다시 씀</td></tr>
+<tr><th>파라미터</th><td class="p">6,883,968</td><td class="p">33,827,712</td></tr>
+</tbody></table>
+
+<h2>파란 숫자를 모두 더하기</h2>
+<p>표가 많아졌을 뿐 세는 방법은 같습니다. 표마다 칸을 세고, 블록이 12개이니 12를 곱합니다.</p>
+<table class="count"><tbody>
+<tr><td>임베딩 표<small>토큰 32,768줄 × 384칸</small></td><td class="p">12,582,912</td></tr>
+<tr><td>어텐션<small>표 4장 × 384 × 384 × 블록 12개</small></td><td class="p">7,077,888</td></tr>
+<tr><td>피드포워드<small>표 3장 × 384 × 1,024 × 블록 12개</small></td><td class="p">14,155,776</td></tr>
+<tr><td>정규화<small>블록마다 896개 × 12 + 마지막 384개</small></td><td class="p">11,136</td></tr>
+<tr><td>출력층<small>임베딩 표를 다시 쓰므로 새로 늘지 않음</small></td><td class="p">0</td></tr>
+<tr><td>파라미터</td><td class="p">33,827,712</td></tr>
+</tbody></table>
+
+<h2>어텐션: 앞의 어떤 토큰을 볼까</h2>
+<p>어텐션은 토큰마다 앞 토큰들을 얼마나 참고할지 비율을 정하고, 그 비율대로 정보를 가져옵니다. 뒤에 나올 토큰은 볼 수 없습니다. 토큰을 골라보세요.</p>
+<div class="ask" id="ask3"></div>
+<div id="bars" aria-live="polite"></div>
+<p style="margin-top:16px">이 비율은 문장마다 새로 계산되므로 파라미터가 아닙니다. 비율을 계산하는 데 쓰는 표가 파라미터입니다.</p>
+
+<h2>헷갈리기 쉬운 것</h2>
+<h3>어텐션의 표 4장은 무엇인가?</h3>
+<p>“무엇을 찾는지”(Q), “무엇을 가지고 있는지”(K), “무엇을 넘겨줄지”(V)를 만드는 표 3장과, 가져온 것을 정리하는 표 1장입니다. 네 장 모두 384 × 384입니다.</p>
+<h3>피드포워드는 무엇을 하나?</h3>
+<p>어텐션으로 모은 정보를 토큰마다 따로 계산합니다. 숫자 384개를 1,024개로 넓혔다가 다시 384개로 줄입니다. 넓히는 표가 2장, 줄이는 표가 1장입니다.</p>
+<h3>토큰을 256개나 보는데 왜 256을 곱하지 않나?</h3>
+<p>모든 토큰이 같은 표를 함께 쓰기 때문입니다. 토큰이 7개든 256개든 표의 크기는 그대로입니다. part2는 자리마다 선이 따로 있어서 은닉층 계산에 8이 들어갔습니다.</p>
+<h3>왜 끝까지 384개인가?</h3>
+<p>블록에 들어가는 숫자와 나오는 숫자의 개수가 같아야 블록을 12개 이어 쌓을 수 있기 때문입니다.</p>
+<h3>출력층은 마지막 토큰만 보나?</h3>
+<p>다음 토큰을 고를 때는 그렇습니다. 마지막 토큰의 384개에 앞 토큰들의 정보가 이미 모여 있습니다.</p>
+
+<p class="src">층의 크기와 파라미터 수는 llm-labs part3 Medium 모델(01_exp-ko-wiki-tf)의 실제 값이고, 예문은 part3 토크나이저로 실제로 나눈 결과입니다. 고른 토큰과 어텐션 비율은 설명용으로 만든 것입니다. 그림에서는 정규화, 입력을 그대로 더해 주는 연결, 위치 정보(RoPE), 어텐션을 6갈래로 나누는 과정을 생략했습니다. part3 모델에는 편향이 없습니다.</p>
+</div>
+<script>
+(() => {
+const T = (x, y, s, size, c = '', a = 'middle', w = 400) => `<text x="${x}" y="${y}" font-size="${size}" class="${c}" text-anchor="${a}"${c === 'p' ? '' : ` font-weight="${w}"`}>${s}</text>`;
+const down = (x, y1, y2) => `<path d="M${x} ${y1}V${y2}M${x - 5} ${y2 - 6}L${x} ${y2}L${x + 5} ${y2 - 6}" class="flow"/>`;
+function pic(W) {
+  const sm = W < 520, f = sm ? 11 : 13, g = sm ? 74 : 124, A = W - g, H = 772, r = sm ? 14 : 16;
+  const at = (n, i) => g + A * (i + .5) / n, mid = g + A / 2;
+  let s = '', wires = '';
+  const side = (y, a, b) => { s += T(0, y - 4, a, f, 'dim', 'start') + T(0, y + 15, b, sm ? 15 : 18, '', 'start', 700); };
+  const pill = (y, t) => { const w = sm ? 206 : 250; s += `<rect x="${mid - w / 2}" y="${y - 16}" width="${w}" height="32" rx="16" class="box"/>` + T(mid, y + 5, t, sm ? 12 : 14, 'p'); };
+  const toks = ['나', '는', '어제', '친구', '와', '찬', '물', '을'];
+
+  side(22, '넣는 토큰', '8개');
+  const cw = A / 8 - (sm ? 3 : 8);
+  toks.forEach((t, i) => { const x = at(8, i); s += `<rect x="${x - cw / 2}" y="7" width="${cw}" height="30" rx="6" class="chip"/>` + T(x, 27, t, f); });
+
+  // table with 8 rows looked up
+  const tw = sm ? 78 : 170, ty = 98, rows = 15, pos = [9, 1, 6, 12, 3, 10, 5, 13], px = g + tw + (sm ? 58 : 130), pw = W - px;
+  side(180, '임베딩', sm ? '8줄' : '8줄 꺼냄');
+  s += down(g + tw / 2, 42, 68) + T(g + tw / 2, 86, '임베딩 표', f, '', 'middle', 600) + T(px + pw / 2, 86, '꺼낸 줄', f, '', 'middle', 600);
+  for (let i = 0; i < rows; i++) s += `<rect x="${g}" y="${ty + i * 14}" width="${tw}" height="10" rx="2" class="cell" opacity="${pos.includes(i) ? 1 : .22}"/>`;
+  toks.forEach((t, i) => {
+    const y1 = ty + pos[i] * 14 + 5, y2 = ty + i * 27 + 11;
+    wires += `<path d="M${g + tw + 2} ${y1}C${(g + tw + px) / 2} ${y1} ${(g + tw + px) / 2} ${y2} ${px - 5} ${y2}" class="wire" stroke-width="1.5" opacity=".6"/>`;
+    s += T(px, y2 + 4, t, f, '', 'start') + `<rect x="${px + 32}" y="${y2 - 6}" width="${pw - 32 - 40}" height="12" rx="2" class="cell"/>` + T(W, y2 + 4, '64개', f, '', 'end');
+  });
+  s += T(g, 326, '35,328 × 64', sm ? 12 : 14, 'p', 'start') + T(g, 344, '= 2,260,992', sm ? 12 : 14, 'p', 'start');
+
+  // flattened row
+  const sy = 366;
+  s += down(px + pw / 2, 318, sy - 5);
+  side(sy + 14, '한 줄로 이으면', '512개');
+  toks.forEach((t, i) => { s += `<rect x="${g + A * i / 8 + .5}" y="${sy}" width="${A / 8 - 1}" height="28" class="chip"/>` + T(at(8, i), sy + 18.5, t, f); });
+
+  const hy = 520, oy = 664, hs = ['1', '2', '3', '⋯', '127', '128'], os = ['마시다', '먹다', '서울', '⋯', '집', '비누'];
+  const line = (x1, y1, x2, y2) => { wires += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" class="wire" opacity=".4"/>`; };
+  for (let i = 0; i < 8; i++) hs.forEach((h, j) => h !== '⋯' && line(at(8, i), sy + 29, at(6, j), hy - r));
+  hs.forEach((h, j) => os.forEach((o, k) => h !== '⋯' && o !== '⋯' && line(at(6, j), hy + r, at(6, k), oy - r)));
+  pill(448, '512 × 128 = 65,536');
+  pill(592, '128 × 35,328 = 4,521,984');
+  hs.forEach((h, j) => { const x = at(6, j); s += h === '⋯' ? T(x, hy + 5, h, 18, 'dim') : `<circle cx="${x}" cy="${hy}" r="${r}" class="node"/>` + T(x, hy + 4, h, 11); });
+  os.forEach((o, k) => { const x = at(6, k); s += o === '⋯' ? T(x, oy + 5, o, 18, 'dim') : `<circle cx="${x}" cy="${oy}" r="${r}" class="node${k ? '' : ' win'}"/>` + T(x, oy + r + 18, o, f, '', 'middle', k ? 400 : 700); });
+  side(hy, '은닉층', '128개');
+  side(oy, '출력층', '35,328개');
+
+  const x = at(6, 0);
+  s += down(x, oy + r + 26, 730) + `<rect x="${x - 28}" y="735" width="56" height="30" rx="6" class="solid"/>` + T(x, 755, '마시다', f, 'inv', 'middle', 700) + T(x + 40, 755, sm ? '뒤에 붙이고 처음부터 다시' : '고른 단어를 뒤에 붙이고 처음부터 다시', f, 'dim', 'start');
+  side(750, '고른 단어', '1개');
+  return `<svg viewBox="0 0 ${W} ${H}" height="${H}" role="img" aria-label="토큰 8개가 임베딩 표에서 8줄로 바뀌어 512개가 되고, 은닉층 128개, 출력층 35,328개를 거쳐 다음 단어 하나가 뽑히는 흐름">${wires}${s}</svg>`;
+}
+let last = 0; const el = document.getElementById('g');
+function draw() { const W = Math.round(el.clientWidth); if (!W || W === last) return; last = W; el.innerHTML = pic(W); }
+draw(); new ResizeObserver(draw).observe(el);
+})();
+(() => {
+const emb = { '밥': [.9, .1], '물': [.1, .9] }, w = { '먹다': [2, -1], '마시다': [-1, 2] };
+const n = v => (v < 0 ? '−' : '') + Math.abs(v).toFixed(1), k0 = v => (v < 0 ? '−' : '') + Math.abs(v);
+let pick = '물', last = 0;
+const el = document.getElementById('net');
+function draw() {
+  const W = Math.min(Math.round(el.clientWidth), 560), x = emb[pick], keys = Object.keys(w), out = keys.map(k => x[0] * w[k][0] + x[1] * w[k][1]);
+  const L = 38, R = W - 42, Y = [50, 170], best = out[0] > out[1] ? 0 : 1; let a = '', b = '';
+  for (let i = 0; i < 2; i++) for (let j = 0; j < 2; j++) {
+    a += `<line x1="${L}" y1="${Y[i]}" x2="${R}" y2="${Y[j]}" class="wire"/>`;
+    const px = L + (R - L) * .3, py = Y[i] + (Y[j] - Y[i]) * .3;
+    b += `<rect x="${px - 24}" y="${py - 13}" width="48" height="26" rx="13" class="pill"/><text x="${px}" y="${py + 5}" text-anchor="middle" class="pt">×${k0(w[keys[j]][i])}</text>`;
+  }
+  ['음식 느낌', '음료 느낌'].forEach((t, i) => b += `<circle cx="${L}" cy="${Y[i]}" r="26" class="node"/><text x="${L}" y="${Y[i] + 5}" text-anchor="middle">${n(x[i])}</text><text x="${L}" y="${i ? 214 : 14}" text-anchor="middle" class="lab">${t}</text>`);
+  keys.forEach((t, j) => b += `<circle cx="${R}" cy="${Y[j]}" r="28" class="node${j === best ? ' win' : ''}"/><text x="${R}" y="${Y[j] + 5}" text-anchor="middle" font-weight="700">${n(out[j])}</text><text x="${R}" y="${j ? 218 : 14}" text-anchor="middle">${t}</text>`);
+  el.innerHTML = `<svg viewBox="0 0 ${W} 224" style="width:${W}px" height="224" role="img" aria-label="${pick} 다음에 올 단어의 점수: 먹다 ${n(out[0])}, 마시다 ${n(out[1])}">${a}${b}</svg>`;
+  document.getElementById('calc').innerHTML = keys.map((k, j) => `<div>${k}: ${n(x[0])}×<span class="p">${w[k][0] < 0 ? '(−1)' : w[k][0]}</span> + ${n(x[1])}×<span class="p">${w[k][1] < 0 ? '(−1)' : w[k][1]}</span> = <b>${n(out[j])}</b></div>`).join('') + `<div style="margin-top:8px"><b>${pick} → ${keys[best]}</b> (점수가 더 높은 쪽)</div>`;
+  document.querySelectorAll('#tiny button').forEach(e => e.setAttribute('aria-pressed', e.dataset.k === pick));
+  document.querySelectorAll('#tiny tbody tr').forEach(e => e.classList.toggle('on', e.dataset.k === pick));
+}
+document.querySelectorAll('#tiny button').forEach(e => e.onclick = () => { pick = e.dataset.k; draw(); });
+draw(); new ResizeObserver(() => { const c = el.clientWidth; if (c !== last) { last = c; draw(); } }).observe(el);
+})();
+(() => {
+const T = (x, y, s, size, c = '', a = 'middle', w = 400) => `<text x="${x}" y="${y}" font-size="${size}" class="${c}" text-anchor="${a}"${c === 'p' ? '' : ` font-weight="${w}"`}>${s}</text>`;
+const down = (x, y1, y2) => `<path d="M${x} ${y1}V${y2}M${x - 5} ${y2 - 6}L${x} ${y2}L${x + 5} ${y2 - 6}" class="flow"/>`;
+const toks = ['나는', '어', '제', '친구', '와', '찬', '물을'], N = toks.length;
+function pic(W) {
+  const sm = W < 520, f = sm ? 11 : 13, g = sm ? 80 : 130, A = W - g, H = 932, r = sm ? 12 : 14;
+  const at = (n, i) => g + A * (i + .5) / n, mid = g + A / 2;
+  let s = '', wires = '', back = '';
+  const side = (y, a, b) => { s += T(0, y - 4, a, f, 'dim', 'start') + T(0, y + 15, b, sm ? 15 : 18, '', 'start', 700); };
+  const pill = (y, t, x = mid) => { const w = sm ? 206 : 270; s += `<rect x="${x - w / 2}" y="${y - 16}" width="${w}" height="32" rx="16" class="box"/>` + T(x, y + 5, t, sm ? 12 : 14, 'p'); };
+  const chips = y => { const cw = A / N - (sm ? 3 : 8); toks.forEach((t, i) => { const x = at(N, i); s += `<rect x="${x - cw / 2}" y="${y}" width="${cw}" height="30" rx="6" class="chip"/>` + T(x, y + 20, t, f); }); };
+
+  side(18, sm ? '토큰(~256)' : '넣는 토큰', '7개'); chips(7);
+  if (!sm) s += T(38, 33, '최대 256개', f, 'dim', 'start');
+
+  const tw = sm ? 74 : 170, ty = 98, pos = [9, 2, 6, 12, 4, 10, 5], px = g + tw + (sm ? 52 : 120), pw = W - px;
+  side(180, '임베딩', sm ? '7줄' : '7줄 꺼냄');
+  s += down(g + tw / 2, 42, 68) + T(g + tw / 2, 86, '임베딩 표', f, '', 'middle', 600) + T(px + pw / 2, 86, '꺼낸 줄', f, '', 'middle', 600);
+  for (let i = 0; i < 15; i++) s += `<rect x="${g}" y="${ty + i * 14}" width="${tw}" height="10" rx="2" class="cell" opacity="${pos.includes(i) ? 1 : .22}"/>`;
+  toks.forEach((t, i) => {
+    const y1 = ty + pos[i] * 14 + 5, y2 = ty + i * 31 + 11, m = (g + tw + px) / 2;
+    wires += `<path d="M${g + tw + 2} ${y1}C${m} ${y1} ${m} ${y2} ${px - 5} ${y2}" class="wire" stroke-width="1.5" opacity=".6"/>`;
+    s += T(px, y2 + 4, t, f, '', 'start') + `<rect x="${px + 32}" y="${y2 - 6}" width="${pw - 32 - 46}" height="12" rx="2" class="cell"/>` + T(W, y2 + 4, '384개', f, '', 'end');
+  });
+  s += T(g, 326, '32,768 × 384', sm ? 12 : 14, 'p', 'start') + T(g, 344, '= 12,582,912', sm ? 12 : 14, 'p', 'start');
+
+  const cy = 366, hy = 520, by = 584, ny = 690, oy = 836;
+  s += down(px + pw / 2, 318, cy - 5); side(cy + 15, '토큰마다', '384개'); chips(cy);
+  back += `<rect x="${g + 1}" y="410" width="${A - 2}" height="314" rx="12" fill="none" stroke="var(--muted-foreground)" stroke-width="1.5" stroke-dasharray="5 4"/>`;
+  const line = (x1, y1, x2, y2, hot) => { wires += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" class="wire" stroke-width="${hot ? 2 : 1}" opacity="${hot ? .95 : .35}"/>`; };
+  for (let j = 0; j < N; j++) for (let i = 0; i <= j; i++) line(at(N, i), cy + 31, at(N, j), hy - r, j === N - 1);
+  pill(456, (sm ? '' : '표 ') + '4장 × 384 × 384 = 589,824');
+  const bw = A / N * .84;
+  for (let i = 0; i < N; i++) {
+    const x = at(N, i);
+    wires += `<path d="M${x} ${hy + r}L${x - bw / 2} ${by}M${x} ${hy + r}L${x + bw / 2} ${by}M${x - bw / 2} ${by + 20}L${x} ${ny - r}M${x + bw / 2} ${by + 20}L${x} ${ny - r}" class="wire" opacity=".6"/>`;
+    s += `<rect x="${x - bw / 2}" y="${by}" width="${bw}" height="20" rx="4" class="chip"/>` + T(x, by + 14, '1,024', sm ? 10 : 12) + `<circle cx="${x}" cy="${hy}" r="${r}" class="node"/><circle cx="${x}" cy="${ny}" r="${r}" class="node"/>`;
+  }
+  pill(638, (sm ? '' : '표 ') + '3장 × 384 × 1,024 = 1,179,648');
+  side(hy, '어텐션', '384개'); side(ny, '피드포워드', '384개');
+  pill(726, '이런 블록이 12개 → × 12', g + (sm ? 109 : 150));
+
+  const os = ['마시', '먹', '서울', '⋯', '집', '좋아'];
+  os.forEach((o, k) => { const x = at(6, k); if (o !== '⋯') line(at(N, N - 1), ny + r, x, oy - 16);
+    s += o === '⋯' ? T(x, oy + 5, o, 18, 'dim') : `<circle cx="${x}" cy="${oy}" r="16" class="node${k ? '' : ' win'}"/>` + T(x, oy + 34, o, f, '', 'middle', k ? 400 : 700); });
+  pill(782, '임베딩 표를 다시 씀 → + 0');
+  side(oy, '출력층', '32,768개');
+  const x = at(6, 0);
+  s += down(x, oy + 42, 892) + `<rect x="${x - 24}" y="897" width="48" height="30" rx="6" class="solid"/>` + T(x, 917, '마시', f, 'inv', 'middle', 700) + T(x + 34, 917, sm ? '뒤에 붙이고 처음부터 다시' : '고른 토큰을 뒤에 붙이고 처음부터 다시', f, 'dim', 'start');
+  side(912, '고른 토큰', '1개');
+  return `<svg viewBox="0 0 ${W} ${H}" height="${H}" role="img" aria-label="토큰 7개가 각각 숫자 384개로 바뀌고, 어텐션과 피드포워드로 된 블록 12개를 지난 뒤, 마지막 토큰의 384개로 32,768개 토큰의 점수를 내는 흐름">${back}${wires}${s}</svg>`;
+}
+let last = 0; const el = document.getElementById('g3');
+function draw() { const W = Math.round(el.clientWidth); if (!W || W === last) return; last = W; el.innerHTML = pic(W); }
+draw(); new ResizeObserver(draw).observe(el);
+
+// 어텐션 예시 (비율은 설명용)
+const att = [[100], [40, 60], [15, 55, 30], [20, 5, 25, 50], [10, 3, 12, 50, 25], [10, 4, 16, 10, 10, 50], [5, 3, 7, 6, 4, 30, 45]];
+const ask = document.getElementById('ask3'), bars = document.getElementById('bars');
+const show = k => {
+  ask.querySelectorAll('button').forEach((b, i) => b.setAttribute('aria-pressed', i === k));
+  bars.innerHTML = toks.map((t, i) => i <= k ? `<div><span>${t}</span><i><u style="width:${att[k][i]}%"></u></i><span>${att[k][i]}%</span></div>` : `<div class="off"><span>${t}</span><i></i><span>못 봄</span></div>`).join('');
+};
+toks.forEach((t, i) => { const b = document.createElement('button'); b.textContent = t; b.onclick = () => show(i); ask.append(b); });
+show(N - 1);
+
+// 탭
+const tabs = [...document.querySelectorAll('[role=tab]')];
+const open = (t, focus) => { tabs.forEach(o => { const on = o === t; o.setAttribute('aria-selected', on); o.tabIndex = on ? 0 : -1; document.getElementById(o.getAttribute('aria-controls')).hidden = !on; }); if (focus) t.focus(); };
+tabs.forEach((t, i) => { t.onclick = () => open(t); t.onkeydown = e => { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); open(tabs[(i + 1) % 2], true); } }; });
+if (location.hash === '#part3') open(tabs[1]);
+})();
+</script>
+</body>
+</html>
