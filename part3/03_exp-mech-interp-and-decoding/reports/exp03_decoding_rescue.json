@@ -1,0 +1,528 @@
+{
+  "prompts": [
+    "서울은",
+    "대한민국의 수도는",
+    "부산은",
+    "한국의 역사는",
+    "조선 시대에는",
+    "이 도시는",
+    "이 학교는",
+    "이 영화는",
+    "과학 기술은",
+    "2037년에는"
+  ],
+  "recipes": [
+    {
+      "name": "T0.3_topK50_rep1.00",
+      "temperature": 0.3,
+      "top_k": 50,
+      "top_p": 1.0,
+      "rep_penalty": 1.0
+    },
+    {
+      "name": "T0.3_topK50_rep1.10",
+      "temperature": 0.3,
+      "top_k": 50,
+      "top_p": 1.0,
+      "rep_penalty": 1.1
+    },
+    {
+      "name": "T0.3_topK50_rep1.20",
+      "temperature": 0.3,
+      "top_k": 50,
+      "top_p": 1.0,
+      "rep_penalty": 1.2
+    },
+    {
+      "name": "T0.3_topK50_rep1.35",
+      "temperature": 0.3,
+      "top_k": 50,
+      "top_p": 1.0,
+      "rep_penalty": 1.35
+    },
+    {
+      "name": "T0.7_topP0.90_rep1.00",
+      "temperature": 0.7,
+      "top_k": 0,
+      "top_p": 0.9,
+      "rep_penalty": 1.0
+    },
+    {
+      "name": "T0.7_topP0.90_rep1.10",
+      "temperature": 0.7,
+      "top_k": 0,
+      "top_p": 0.9,
+      "rep_penalty": 1.1
+    }
+  ],
+  "models": {
+    "medium": {
+      "summary": [
+        {
+          "recipe": "T0.3_topK50_rep1.00",
+          "temperature": 0.3,
+          "top_k": 50,
+          "top_p": 1.0,
+          "rep_penalty": 1.0,
+          "eos_stop_rate": 0.7,
+          "avg_tokens": 48.5,
+          "avg_rep4": 0.2861,
+          "avg_distinct2": 0.6796
+        },
+        {
+          "recipe": "T0.3_topK50_rep1.10",
+          "temperature": 0.3,
+          "top_k": 50,
+          "top_p": 1.0,
+          "rep_penalty": 1.1,
+          "eos_stop_rate": 0.85,
+          "avg_tokens": 32.15,
+          "avg_rep4": 0.1415,
+          "avg_distinct2": 0.8278
+        },
+        {
+          "recipe": "T0.3_topK50_rep1.20",
+          "temperature": 0.3,
+          "top_k": 50,
+          "top_p": 1.0,
+          "rep_penalty": 1.2,
+          "eos_stop_rate": 0.9,
+          "avg_tokens": 25.6,
+          "avg_rep4": 0.0876,
+          "avg_distinct2": 0.89
+        },
+        {
+          "recipe": "T0.3_topK50_rep1.35",
+          "temperature": 0.3,
+          "top_k": 50,
+          "top_p": 1.0,
+          "rep_penalty": 1.35,
+          "eos_stop_rate": 1.0,
+          "avg_tokens": 18.05,
+          "avg_rep4": 0.014,
+          "avg_distinct2": 0.954
+        },
+        {
+          "recipe": "T0.7_topP0.90_rep1.00",
+          "temperature": 0.7,
+          "top_k": 0,
+          "top_p": 0.9,
+          "rep_penalty": 1.0,
+          "eos_stop_rate": 0.9,
+          "avg_tokens": 32.2,
+          "avg_rep4": 0.1018,
+          "avg_distinct2": 0.8325
+        },
+        {
+          "recipe": "T0.7_topP0.90_rep1.10",
+          "temperature": 0.7,
+          "top_k": 0,
+          "top_p": 0.9,
+          "rep_penalty": 1.1,
+          "eos_stop_rate": 0.95,
+          "avg_tokens": 24.0,
+          "avg_rep4": 0.0125,
+          "avg_distinct2": 0.9361
+        }
+      ],
+      "samples": [
+        {
+          "recipe": "T0.3_topK50_rep1.00",
+          "prompt": "대한민국의 수도는",
+          "stopped_by_eos": true,
+          "tokens": 3,
+          "rep4": 0.0,
+          "distinct2": 1.0,
+          "text": "대한민국의 수도는 서울특별시이다."
+        },
+        {
+          "recipe": "T0.3_topK50_rep1.00",
+          "prompt": "조선 시대에는",
+          "stopped_by_eos": true,
+          "tokens": 47,
+          "rep4": 0.5455,
+          "distinct2": 0.3478,
+          "text": "조선 시대에는 이 지역의 중심인 서라벌의 중심인 서라벌은 고려 시대에도 서라벌의 중심이었다. 고려 시대에도 서라벌의 중심인 서라벌은 고려 시대에도 서라벌의 중심이었다."
+        },
+        {
+          "recipe": "T0.3_topK50_rep1.00",
+          "prompt": "과학 기술은",
+          "stopped_by_eos": false,
+          "tokens": 120,
+          "rep4": 0.7436,
+          "distinct2": 0.1933,
+          "text": "과학 기술은 과학을 통해 과학을 통해 얻은 지식을 바탕으로 과학을 연구하기 위해 사용하는 기술 중 하나이다. 과학은 과학에 대한 지식을 바탕으로 과학을 연구하기 위해 사용하는 기술이다. 과학은 과학을 통해 얻은 지식을 바탕으로 과학을 연구하기 위해 사용하는 기술이다. 과학은 과학을 통해 얻은 지식을 바탕으로 과학을 연구하기 위해 사용하는 기술이다. 과학은 과학을 통해 얻은 지식을 바탕으로 과학을 연구하기 위해 사용하는 기술이다. 과학은 과학을 통해 얻은 지식을 바탕으로 과학을 연구하기 위해 사용하는 기술이다. 과학은 과학을 통해 얻은 지식을 바탕으로 과학을 연구하기 위해 사용하는 기술이다."
+        },
+        {
+          "recipe": "T0.3_topK50_rep1.10",
+          "prompt": "대한민국의 수도는",
+          "stopped_by_eos": true,
+          "tokens": 3,
+          "rep4": 0.0,
+          "distinct2": 1.0,
+          "text": "대한민국의 수도는 서울특별시이다."
+        },
+        {
+          "recipe": "T0.3_topK50_rep1.10",
+          "prompt": "조선 시대에는",
+          "stopped_by_eos": true,
+          "tokens": 13,
+          "rep4": 0.0,
+          "distinct2": 1.0,
+          "text": "조선 시대에는 이 지역의 중심인 서라벌의 중심이었던 것으로 보인다."
+        },
+        {
+          "recipe": "T0.3_topK50_rep1.10",
+          "prompt": "과학 기술은",
+          "stopped_by_eos": true,
+          "tokens": 10,
+          "rep4": 0.0,
+          "distinct2": 1.0,
+          "text": "과학 기술은 과학을 통해 얻은 지식을 바탕으로 한 기술을 말한다."
+        },
+        {
+          "recipe": "T0.3_topK50_rep1.20",
+          "prompt": "대한민국의 수도는",
+          "stopped_by_eos": true,
+          "tokens": 3,
+          "rep4": 0.0,
+          "distinct2": 1.0,
+          "text": "대한민국의 수도는 서울특별시이다."
+        },
+        {
+          "recipe": "T0.3_topK50_rep1.20",
+          "prompt": "조선 시대에는",
+          "stopped_by_eos": true,
+          "tokens": 13,
+          "rep4": 0.0,
+          "distinct2": 1.0,
+          "text": "조선 시대에는 이 지역의 중심인 서라벌의 중심이었던 것으로 보인다."
+        },
+        {
+          "recipe": "T0.3_topK50_rep1.20",
+          "prompt": "과학 기술은",
+          "stopped_by_eos": true,
+          "tokens": 10,
+          "rep4": 0.0,
+          "distinct2": 1.0,
+          "text": "과학 기술은 과학을 통해 얻은 지식을 바탕으로 한 기술을 말한다."
+        },
+        {
+          "recipe": "T0.3_topK50_rep1.35",
+          "prompt": "대한민국의 수도는",
+          "stopped_by_eos": true,
+          "tokens": 3,
+          "rep4": 0.0,
+          "distinct2": 1.0,
+          "text": "대한민국의 수도는 서울특별시이다."
+        },
+        {
+          "recipe": "T0.3_topK50_rep1.35",
+          "prompt": "조선 시대에는",
+          "stopped_by_eos": true,
+          "tokens": 13,
+          "rep4": 0.0,
+          "distinct2": 1.0,
+          "text": "조선 시대에는 이 지역의 중심인 서라벌의 중심이었던 것으로 보인다."
+        },
+        {
+          "recipe": "T0.3_topK50_rep1.35",
+          "prompt": "과학 기술은",
+          "stopped_by_eos": true,
+          "tokens": 10,
+          "rep4": 0.0,
+          "distinct2": 1.0,
+          "text": "과학 기술은 과학을 통해 얻은 지식을 바탕으로 한 기술을 말한다."
+        },
+        {
+          "recipe": "T0.7_topP0.90_rep1.00",
+          "prompt": "대한민국의 수도는",
+          "stopped_by_eos": true,
+          "tokens": 3,
+          "rep4": 0.0,
+          "distinct2": 1.0,
+          "text": "대한민국의 수도는 서울특별시이다."
+        },
+        {
+          "recipe": "T0.7_topP0.90_rep1.00",
+          "prompt": "조선 시대에는",
+          "stopped_by_eos": true,
+          "tokens": 16,
+          "rep4": 0.0,
+          "distinct2": 1.0,
+          "text": "조선 시대에는 개국공신인 김흔이 증 의정부좌찬성에 증직된 것이다."
+        },
+        {
+          "recipe": "T0.7_topP0.90_rep1.00",
+          "prompt": "과학 기술은",
+          "stopped_by_eos": true,
+          "tokens": 39,
+          "rep4": 0.1667,
+          "distinct2": 0.7368,
+          "text": "과학 기술은 컴퓨터 과학에서, 자연어 처리(글쓰기를 통한)와 언어 처리(표제어를 통한)에 영향을 미치는, 기술, 기술, 기술, 기술, 기술, 기술을 말한다."
+        },
+        {
+          "recipe": "T0.7_topP0.90_rep1.10",
+          "prompt": "대한민국의 수도는",
+          "stopped_by_eos": true,
+          "tokens": 3,
+          "rep4": 0.0,
+          "distinct2": 1.0,
+          "text": "대한민국의 수도는 서울특별시이다."
+        },
+        {
+          "recipe": "T0.7_topP0.90_rep1.10",
+          "prompt": "조선 시대에는",
+          "stopped_by_eos": true,
+          "tokens": 27,
+          "rep4": 0.0,
+          "distinct2": 0.9231,
+          "text": "조선 시대에는 개국공신인 김흔이 증 의정부좌찬성에 추증되고, 그의 아들인 김우옹이 증 의정부영의정에 추증된다."
+        },
+        {
+          "recipe": "T0.7_topP0.90_rep1.10",
+          "prompt": "과학 기술은",
+          "stopped_by_eos": true,
+          "tokens": 36,
+          "rep4": 0.0,
+          "distinct2": 0.9143,
+          "text": "과학 기술은 컴퓨터 과학에서, 자연어 처리(글쓰기를 통한)와 언어 처리(표제어를 통한)에 영향을 미치는, 기술, 기술 또는 방법 등을 포함하는 학문이다."
+        }
+      ]
+    },
+    "large": {
+      "summary": [
+        {
+          "recipe": "T0.3_topK50_rep1.00",
+          "temperature": 0.3,
+          "top_k": 50,
+          "top_p": 1.0,
+          "rep_penalty": 1.0,
+          "eos_stop_rate": 0.85,
+          "avg_tokens": 34.7,
+          "avg_rep4": 0.2146,
+          "avg_distinct2": 0.7515
+        },
+        {
+          "recipe": "T0.3_topK50_rep1.10",
+          "temperature": 0.3,
+          "top_k": 50,
+          "top_p": 1.0,
+          "rep_penalty": 1.1,
+          "eos_stop_rate": 0.85,
+          "avg_tokens": 33.1,
+          "avg_rep4": 0.1683,
+          "avg_distinct2": 0.8052
+        },
+        {
+          "recipe": "T0.3_topK50_rep1.20",
+          "temperature": 0.3,
+          "top_k": 50,
+          "top_p": 1.0,
+          "rep_penalty": 1.2,
+          "eos_stop_rate": 0.95,
+          "avg_tokens": 26.7,
+          "avg_rep4": 0.0866,
+          "avg_distinct2": 0.8793
+        },
+        {
+          "recipe": "T0.3_topK50_rep1.35",
+          "temperature": 0.3,
+          "top_k": 50,
+          "top_p": 1.0,
+          "rep_penalty": 1.35,
+          "eos_stop_rate": 1.0,
+          "avg_tokens": 16.0,
+          "avg_rep4": 0.0014,
+          "avg_distinct2": 0.9936
+        },
+        {
+          "recipe": "T0.7_topP0.90_rep1.00",
+          "temperature": 0.7,
+          "top_k": 0,
+          "top_p": 0.9,
+          "rep_penalty": 1.0,
+          "eos_stop_rate": 0.85,
+          "avg_tokens": 45.2,
+          "avg_rep4": 0.1312,
+          "avg_distinct2": 0.7702
+        },
+        {
+          "recipe": "T0.7_topP0.90_rep1.10",
+          "temperature": 0.7,
+          "top_k": 0,
+          "top_p": 0.9,
+          "rep_penalty": 1.1,
+          "eos_stop_rate": 0.95,
+          "avg_tokens": 31.15,
+          "avg_rep4": 0.0151,
+          "avg_distinct2": 0.9469
+        }
+      ],
+      "samples": [
+        {
+          "recipe": "T0.3_topK50_rep1.00",
+          "prompt": "대한민국의 수도는",
+          "stopped_by_eos": false,
+          "tokens": 120,
+          "rep4": 0.9145,
+          "distinct2": 0.0756,
+          "text": "대한민국의 수도는 서울이며, 그 외에 인천, 인천, 청주, 청주, 청주, 청주, 청주, 청주, 청주, 청주, 청주, 청주, 청주, 청주, 청주, 청주, 청주, 청주, 청주, 청주, 청주, 청주, 청주, 청주, 청주, 청주, 청주, 청주, 청주, 청주, 청주, 청주, 청주, 청주, 청주, 청주, 청주, 청주, 청주, 청주, 청주, 청주, 청주, 청주, 청주, 청주, 청주, 청주, 청주, 청주, 청주, 청주, 청주, 청주, 청주, 청주, 청주, 청주"
+        },
+        {
+          "recipe": "T0.3_topK50_rep1.00",
+          "prompt": "조선 시대에는",
+          "stopped_by_eos": false,
+          "tokens": 120,
+          "rep4": 0.9658,
+          "distinct2": 0.0336,
+          "text": "조선 시대에는 사군자, 사군자, 사군자, 사군자, 사군자, 사군자, 사군자, 사군자, 사군자, 사군자, 사군자, 사군자, 사군자, 사군자, 사군자, 사군자, 사군자, 사군자, 사군자, 사군자, 사군자, 사군자, 사군자, 사군자, 사군자, 사군자, 사군자, 사군자, 사군자, 사군자,"
+        },
+        {
+          "recipe": "T0.3_topK50_rep1.00",
+          "prompt": "과학 기술은",
+          "stopped_by_eos": true,
+          "tokens": 26,
+          "rep4": 0.2609,
+          "distinct2": 0.68,
+          "text": "과학 기술은 과학 기술을 통해 얻은 지식을 통해 기술력을 획득할 수 있는 능력을 말한다. 과학 기술은 기술력을 획득할 수 있는 능력을 말한다."
+        },
+        {
+          "recipe": "T0.3_topK50_rep1.10",
+          "prompt": "대한민국의 수도는",
+          "stopped_by_eos": false,
+          "tokens": 120,
+          "rep4": 0.812,
+          "distinct2": 0.1681,
+          "text": "대한민국의 수도는 서울이며, 그 외에 인천, 대구, 부산, 광주, 부산, 울산, 청주, 대전, 전주, 전주, 전주, 전주, 전주, 전주, 전주, 전주, 전주, 전주, 전주, 전주, 전주, 전주, 전주, 전주, 전주, 전주, 전주, 전주, 전주, 전주, 전주, 전주, 전주, 전주, 전주, 전주, 전주, 전주, 전주, 전주, 전주, 전주, 전주, 전주, 전주, 전주, 전주, 전주, 전주, 전주, 전주, 전주, 전주, 전주, 전주, 전주, 전주, 전주"
+        },
+        {
+          "recipe": "T0.3_topK50_rep1.10",
+          "prompt": "조선 시대에는",
+          "stopped_by_eos": false,
+          "tokens": 120,
+          "rep4": 0.9573,
+          "distinct2": 0.042,
+          "text": "조선 시대에는 사군자, 군자, 군자, 군자, 군자, 군자, 군자, 군자, 군자, 군자, 군자, 군자, 군자, 군자, 군자, 군자, 군자, 군자, 군자, 군자, 군자, 군자, 군자, 군자, 군자, 군자, 군자, 군자, 군자, 군자, 군자, 군자, 군자, 군자, 군자, 군자, 군자, 군자, 군자, 군자"
+        },
+        {
+          "recipe": "T0.3_topK50_rep1.10",
+          "prompt": "과학 기술은",
+          "stopped_by_eos": true,
+          "tokens": 14,
+          "rep4": 0.0,
+          "distinct2": 1.0,
+          "text": "과학 기술은 과학 기술을 통해 얻은 지식을 바탕으로 기술력을 발휘하는 기술들을 말한다."
+        },
+        {
+          "recipe": "T0.3_topK50_rep1.20",
+          "prompt": "대한민국의 수도는",
+          "stopped_by_eos": false,
+          "tokens": 120,
+          "rep4": 0.6325,
+          "distinct2": 0.2689,
+          "text": "대한민국의 수도는 서울이며, 그 외에 인천·충남·충청도·전라도·황해도·평안도·평안도·강원도·평안도·연길도·함흥·함흥·평안도·함흥·순천·함흥·평안도·평안도·평안도·평안도·평안도·평안도·평안도·평안도·평안도·평안도·평안도·평안도·평안도·평안도·평안도·평안도"
+        },
+        {
+          "recipe": "T0.3_topK50_rep1.20",
+          "prompt": "조선 시대에는",
+          "stopped_by_eos": true,
+          "tokens": 17,
+          "rep4": 0.0,
+          "distinct2": 0.875,
+          "text": "조선 시대에는 사군자, 군자, 초로, 진사, 진사를 두었다."
+        },
+        {
+          "recipe": "T0.3_topK50_rep1.20",
+          "prompt": "과학 기술은",
+          "stopped_by_eos": true,
+          "tokens": 100,
+          "rep4": 0.6289,
+          "distinct2": 0.3434,
+          "text": "과학 기술은 과학 기술을 통해 얻은 지식을 바탕으로 기술력을 발휘하는 것이다. 과학 기술은 기술 발전을 위한 중요한 요소이며, 기술 발전에 필요한 모든 정보를 수집, 저장, 공유, 저장, 공유, 공유, 공유, 공유, 공유, 공유, 공유, 공유, 공유, 공유, 공유, 공유, 공유, 공유, 공유, 공유, 공유, 공유, 공유, 공유, 공유, 공유, 공유, 공유, 공유, 공유, 공유, 공유, 공유, 공유, 공유, 공유를 포함한다."
+        },
+        {
+          "recipe": "T0.3_topK50_rep1.35",
+          "prompt": "대한민국의 수도는",
+          "stopped_by_eos": true,
+          "tokens": 21,
+          "rep4": 0.0,
+          "distinct2": 1.0,
+          "text": "대한민국의 수도는 서울이며, 그 외에 인천·충남·충청도 등지에서도 많은 사람들이 모여 살고 있다."
+        },
+        {
+          "recipe": "T0.3_topK50_rep1.35",
+          "prompt": "조선 시대에는",
+          "stopped_by_eos": true,
+          "tokens": 20,
+          "rep4": 0.0,
+          "distinct2": 1.0,
+          "text": "조선 시대에는 사군자, 군인의 관청을 둔 것으로, 각 도에 1개의 관찰사를 두었다."
+        },
+        {
+          "recipe": "T0.3_topK50_rep1.35",
+          "prompt": "과학 기술은",
+          "stopped_by_eos": true,
+          "tokens": 12,
+          "rep4": 0.0,
+          "distinct2": 1.0,
+          "text": "과학 기술은 과학 기술을 통해 얻은 지식을 바탕으로 기술력을 발휘하는 것이다."
+        },
+        {
+          "recipe": "T0.7_topP0.90_rep1.00",
+          "prompt": "대한민국의 수도는",
+          "stopped_by_eos": true,
+          "tokens": 3,
+          "rep4": 0.0,
+          "distinct2": 1.0,
+          "text": "대한민국의 수도는 인천이다."
+        },
+        {
+          "recipe": "T0.7_topP0.90_rep1.00",
+          "prompt": "조선 시대에는",
+          "stopped_by_eos": true,
+          "tokens": 57,
+          "rep4": 0.0185,
+          "distinct2": 0.875,
+          "text": "조선 시대에는 개국공신인 이여가 영조의 명으로 국난을 피하여 낙향하여 살았는데, 이여는 이여가 지은 시 ‘낙향’을 직접 지어 “낙향”이라 이름 붙였으며, 『남양지』에는 “낙향”이라고 기록되어 있다."
+        },
+        {
+          "recipe": "T0.7_topP0.90_rep1.00",
+          "prompt": "과학 기술은",
+          "stopped_by_eos": true,
+          "tokens": 79,
+          "rep4": 0.0526,
+          "distinct2": 0.8205,
+          "text": "과학 기술은 컴퓨터 과학에서 컴퓨터 과학에서 사용되는 방법론 중 하나이다. 과학 기술은 일반적으로 과학이 어떻게 연구되고 구현되는지 결정하는 데 사용된다. 과학 기술은 일반적으로 과학과 관련된 과학을 다룬다. 예를 들어, 과학 연구는 과학을 연구하는 데 자주 사용된다. 과학 기술은 또한 과학이 연구하는 것을 위한 자료를 제공하는 데 사용될 수 있다. 과학 기술은 일반적으로 과학적 연구를 수행할 수 있는 능력을 갖춘 과학 기술만을 포함한다."
+        },
+        {
+          "recipe": "T0.7_topP0.90_rep1.10",
+          "prompt": "대한민국의 수도는",
+          "stopped_by_eos": true,
+          "tokens": 3,
+          "rep4": 0.0,
+          "distinct2": 1.0,
+          "text": "대한민국의 수도는 인천이다."
+        },
+        {
+          "recipe": "T0.7_topP0.90_rep1.10",
+          "prompt": "조선 시대에는",
+          "stopped_by_eos": true,
+          "tokens": 55,
+          "rep4": 0.0,
+          "distinct2": 1.0,
+          "text": "조선 시대에는 개국공신인 이여가 영조의 명으로 국난을 피하여 낙향하여 살았는데, 그의 묘소는 효종 1년(1652)에 새로 세워질 때 경기도 양주군 동송면 남촌리(현 서울특별시 종로구 소격동)로 이장되었다."
+        },
+        {
+          "recipe": "T0.7_topP0.90_rep1.10",
+          "prompt": "과학 기술은",
+          "stopped_by_eos": true,
+          "tokens": 34,
+          "rep4": 0.0,
+          "distinct2": 0.9394,
+          "text": "과학 기술은 컴퓨터 과학에서 컴퓨터 처리, 자동차 생산, 자동차 부품과 관련된 기술 및 기술 분야의 통계학이다. 이는 과학 또는 컴퓨터 과학을 기반으로 하는 산업 분야에서 널리 사용된다."
+        }
+      ]
+    }
+  }
+}
